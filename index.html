@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一生易品酒业 - 一杯易知己，易品一人生</title>
+    <style>
+        /* 基础样式重置 */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; color: #333; }
+        
+        /* 导航栏 */
+        .header {
+            position: fixed;
+            top: 0; width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            padding: 15px 50px;
+            z-index: 1000;
+        }
+        .header img.logo { height: 50px; margin-right: 15px; }
+        .header .company-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #d11313;
+            letter-spacing: 2px;
+        }
+        .nav-links { margin-left: auto; display: flex; gap: 30px; }
+        .nav-links a { text-decoration: none; color: #333; font-weight: bold; transition: color 0.3s; }
+        .nav-links a:hover { color: #d11313; }
+
+        /* 全屏视频首屏 */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #000;
+            margin-top: 60px;
+        }
+        .hero-section video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+        }
+        .hero-content {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+            z-index: 10;
+        }
+        .hero-content h1 {
+            font-size: 60px;
+            letter-spacing: 5px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            font-family: "KaiTi", "STKaiti", serif;
+        }
+
+        /* 两侧悬浮 Slogan */
+        .slogan-banner {
+            position: fixed;
+            top: 55%;
+            transform: translateY(-50%);
+            background-color: #d11313;
+            color: #ffde00;
+            border: 3px double #ffde00;
+            padding: 30px 15px;
+            writing-mode: vertical-rl;
+            font-size: 32px;
+            font-family: "KaiTi", "STKaiti", serif;
+            font-weight: bold;
+            z-index: 999;
+            box-shadow: 2px 4px 15px rgba(0,0,0,0.4);
+            letter-spacing: 8px;
+        }
+        .slogan-left { left: 20px; }
+        .slogan-right { right: 20px; }
+
+        /* 统一内容区背景 */
+        .content-wrapper {
+            background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.85)), url('background.png') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        /* 品牌精髓区 */
+        .about-section {
+            padding: 100px 50px 40px;
+            text-align: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 40px;
+            color: #d11313;
+            margin-bottom: 60px;
+            font-weight: bold;
+            font-family: "STZhongsong", "Songti SC", "SimSun", serif;
+            letter-spacing: 4px;
+        }
+        .about-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        .about-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(253,246,235,0.9) 100%);
+            padding: 40px 30px;
+            border-radius: 4px;
+            border: 1px solid #d4af37;
+            border-top: 5px solid #d11313;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .about-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(209, 19, 19, 0.15);
+        }
+        .about-card::after {
+            content: '品';
+            position: absolute;
+            font-size: 140px;
+            color: rgba(209, 19, 19, 0.03);
+            right: -20px;
+            bottom: -30px;
+            font-family: "KaiTi", "STKaiti", serif;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .about-card:nth-child(1)::after { content: '源'; }
+        .about-card:nth-child(2)::after { content: '知'; }
+        .about-card:nth-child(3)::after { content: '鉴'; }
+
+        .about-card h3 { 
+            color: #d11313; 
+            margin-bottom: 20px; 
+            font-size: 24px; 
+            font-family: "STZhongsong", "Songti SC", "SimSun", serif;
+            border-bottom: 1px dashed #d4af37;
+            padding-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        .about-card p { 
+            color: #333; 
+            line-height: 2.2; 
+            font-size: 17px; 
+            text-align: justify; 
+            font-family: "FangSong", "STFangsong", serif;
+            letter-spacing: 1.5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ---------------- 修改后的产品展示区 (支持多行显示) ---------------- */
+        .product-section {
+            padding: 60px 50px 100px;
+            text-align: center;
+        }
+        .product-grid {
+            display: flex;
+            flex-wrap: wrap; /* 允许换行 */
+            justify-content: center;
+            gap: 40px; /* 稍微缩小一点间距以适应两排 */
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .product-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #d4af37;
+            border-radius: 4px;
+            padding: 30px;
+            /* 保证每排显示3个，计算宽度并减去gap的影响 */
+            width: calc(33.333% - 40px); 
+            min-width: 280px; /* 防止屏幕变小时缩得太小 */
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 8px 25px rgba(209, 19, 19, 0.15); }
+        .product-card img {
+            width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+        .product-card h3 { 
+            font-size: 24px; 
+            color: #333; 
+            margin-bottom: 10px;
+            font-family: "STZhongsong", "Songti SC", serif;
+        }
+        .product-card p { color: #666; font-size: 16px; margin-bottom: 15px; font-family: "FangSong", serif;}
+        .price-tag { color: #d11313; font-size: 22px; font-weight: bold; }
+
+        /* ---------------- 新增：结尾品牌大图区 ---------------- */
+        .closing-banner {
+            width: 100%;
+            display: flex;
+            background-color: #e31818; /* 底色填充以防图片未完全覆盖边缘 */
+        }
+        .closing-banner img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* 页脚 */
+        .footer {
+            background-color: #1a1a1a;
+            color: #bbb;
+            text-align: center;
+            padding: 40px 20px;
+            line-height: 2;
+            font-family: "FangSong", "STFangsong", serif;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部导航栏 -->
+    <header class="header">
+        <img src="logo.png" alt="一生易品酒徽" class="logo" onerror="this.style.display='none'">
+        <div class="company-name" style="font-family: 'STZhongsong', serif;">一生易品酒业有限公司</div>
+        <div class="nav-links">
+            <a href="#">首页</a>
+            <a href="#about">品牌精髓</a>
+            <a href="#products">产品展示</a>
+            <a href="#">联系购买</a>
+        </div>
+    </header>
+
+    <!-- 两侧悬浮 Slogan -->
+    <div class="slogan-banner slogan-left">一杯易知己</div>
+    <div class="slogan-banner slogan-right">易品一人生</div>
+
+    <!-- 首屏视频播放区 -->
+    <section class="hero-section">
+        <video src="一生易品 15秒 宣传片.mp4" autoplay loop muted playsinline></video>
+        <div class="hero-content">
+            <h1 style="font-family: 'STZhongsong', serif;">中国酒都 · 传统酱香</h1>
+        </div>
+    </section>
+
+    <!-- 内容区 -->
+    <div class="content-wrapper">
+        
+        <!-- 品牌精髓区 -->
+        <section class="about-section" id="about">
+            <h2 class="section-title">— 品牌精髓 —</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>赤水河畔 传统酱香</h3>
+                    <p>扎根于中国酒都贵州茅台镇核心产区，得益于赤水河得天独厚的自然环境。我们严格恪守传统古法酿造工艺，日夜兼程，每一滴都蕴含着自然的馈赠与岁月的沉淀。</p>
+                </div>
+                <div class="about-card">
+                    <h3>一杯知己 一品人生</h3>
+                    <p>一生易品不仅仅是一杯佳酿，更是一种人生哲学的体现。以酒会友，敬懂酒的知己；细细品味，阅历百态人生。入口是醇香，回甘是岁月。</p>
+                </div>
+                <div class="about-card">
+                    <h3>一生易品 值得一品</h3>
+                    <p>我们坚守品质初心，匠心打磨每一处细节。从选粮、酿造到窖藏，倾注无数心血，只为呈现一瓶值得您一生去品鉴、去珍藏的传世好酒。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 产品展示区 -->
+        <section class="product-section" id="products">
+            <h2 class="section-title">— 传世珍品 · 岁月酿造 —</h2>
+            <div class="product-grid">
+                <!-- 新增：5年产品 -->
+                <div class="product-card">
+                    <img src="bottle.png" alt="一生易品 5年" onerror="this.src='https://via.placeholder.com/200x400?text=5%E5%B9%B4%E9%85%92%E7%93%B6'">
+                    <h3>一生易品 · 5年</h3>
+                    <p>醇和协调 酱香纯正</p>
+                    <div class="price-tag">敬请期待</div>
+                </div>
+
+                <!-- 新增：10年产品 -->
+                <div class="product-card">
+                    <img src="bottle.png" alt="一生易品 10年" onerror="this.src='https://via.placeholder.com/200x400?text=10%E5%B9%B4%E9%85%92%E7%93%B6'">
+                    <h3>一生易品 · 10年</h3>
+                    <p>陈香舒适 空杯留香</p>
+                    <div class="price-tag">敬请期待</div>
+                </div>
+
+                <!-- 20年产品 -->
+                <div class="product-card">
+                    <img src="bottle.png" alt="一生易品 20年" onerror="this.src='https://via.placeholder.com/200x400?text=20%E5%B9%B4%E9%85%92%E7%93%B6'">
+                    <h3>一生易品 · 20年</h3>
+                    <p>酱香突出 幽雅细腻</p>
+                    <div class="price-tag">敬请期待</div>
+                </div>
+
+                <!-- 30年产品 -->
+                <div class="product-card">
+                    <img src="bottle.png" alt="一生易品 30年" onerror="this.src='https://via.placeholder.com/200x400?text=30%E5%B9%B4%E9%85%92%E7%93%B6'">
+                    <h3>一生易品 · 30年</h3>
+                    <p>酒体醇厚 回味悠长</p>
+                    <div class="price-tag">敬请期待</div>
+                </div>
+
+                <!-- 80年产品 (主推) -->
+                <div class="product-card">
+                    <img src="bottle.png" alt="一生易品 80年 便宜坊" onerror="this.src='https://via.placeholder.com/200x400?text=80%E5%B9%B4%E9%85%92%E7%93%B6'">
+                    <h3>便宜坊 · 80年珍品</h3>
+                    <p>53%vol | 茅台镇传统酱香</p>
+                    <div class="price-tag">尊享价 / 详询</div>
+                </div>
+
+                <!-- 新增：生肖系列 -->
+                <div class="product-card">
+                    <img src="bottle.png" alt="一生易品 生肖系列" onerror="this.src='https://via.placeholder.com/200x400?text=%E7%94%9F%E8%82%96%E7%B3%BB%E5%88%97'">
+                    <h3>一生易品 · 生肖系列</h3>
+                    <p>专属定制 典藏佳品</p>
+                    <div class="price-tag">敬请期待</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- 结尾品牌大图 (使用 last page.png) -->
+    <div class="closing-banner">
+        <img src="last page.png" alt="一生易品品牌展示" onerror="this.style.display='none'">
+    </div>
+
+    <!-- 页脚信息 -->
+    <footer class="footer">
+        <p>贵州省仁怀市茅台镇一生易品酒业有限公司出品</p>
+        <p>全国服务热线：400 861 5599 | 电话：(0851) 22234999</p>
+        <p>温馨提示：过量饮酒 有害健康</p>
+    </footer>
+
+</body>
+</html>
